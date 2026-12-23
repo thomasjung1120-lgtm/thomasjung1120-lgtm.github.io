@@ -2,9 +2,29 @@
 layout: default
 ---
 <article>
-  <h1>{{ page.title }}</h1>
+  <div class="title">
+    <h1>{{ page.title }}</h1>
+    <div class="more needs-js">
+      <button type="button" aria-label="share this project" aria-haspopup="menu" aria-expanded="false">•••</button>
+      <div class="menu" role="menu">
+        <button type="button" role="menuitem" data-share="copy">copy link</button>
+        <a role="menuitem" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url={{ site.url | append: page.url | url_encode }}">share on linkedin</a>
+        <a role="menuitem" href="mailto:?subject={{ page.title | url_encode | replace: '+', '%20' }}&amp;body={{ site.url | append: page.url | url_encode }}">email this</a>
+      </div>
+    </div>
+  </div>
   <p class="meta">{{ page.date_label }}{% if page.status %}, {{ page.status }}{% endif %}</p>
   {% if page.photo %}<img src="{{ page.photo | relative_url }}" alt="{{ page.title | escape }}">{% endif %}
   {{ content }}
-  <p class="back"><a href="{{ '/projects/' | relative_url }}">all projects</a></p>
+  <div class="end">
+    <p class="back"><a href="{{ '/projects/' | relative_url }}">all projects</a></p>
+    <button class="heart needs-js" type="button" aria-pressed="false" data-id="{{ page.url }}">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <defs><clipPath id="h"><path d="M12 20.5C5.5 15.6 3 12.4 3 8.9 3 6.2 5.1 4.2 7.6 4.2c1.8 0 3.4 1 4.4 2.6 1-1.6 2.6-2.6 4.4-2.6C18.900 4.200 21 6.200 21 8.900c0 3.500-2.500 6.700-9 11.600z"/></clipPath></defs>
+        <g clip-path="url(#h)"><path class="wave" d="M0 3q6-4 12 0t12 0 12 0 12 0V34H0z"/></g>
+        <path class="edge" d="M12 20.5C5.5 15.6 3 12.4 3 8.9 3 6.2 5.1 4.2 7.6 4.2c1.8 0 3.4 1 4.4 2.6 1-1.6 2.6-2.6 4.4-2.6C18.900 4.200 21 6.200 21 8.900c0 3.500-2.500 6.700-9 11.600z"/>
+      </svg>
+      <span>like</span>
+    </button>
+  </div>
 </article>
