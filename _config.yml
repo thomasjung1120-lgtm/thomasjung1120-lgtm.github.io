@@ -9,7 +9,7 @@ github: https://github.com/thomasjung1120-lgtm
 
 # to add these: upload the file, then type its path, e.g. /images/me.jpg
 photo:
-resume:
+resume: /resume.pdf
 
 collections:
   projects:
