@@ -5,7 +5,7 @@ Every page is a plain text file. On github.com, open a file, click the pencil, e
 | to change | edit |
 |---|---|
 | about me text | `index.md` |
-| email, links, your photo, resume | `_config.yml` |
+| email, links, resume | `_config.yml` |
 | a project | its file in `_projects/` |
 | colours, font, spacing | `assets/style.css` (colours are the first two lines) |
 
@@ -53,9 +53,9 @@ Upload to a folder in `images/`, then write this where the photo should go:
 
 Keep photos under about 1 MB so pages load quickly.
 
-## Add your photo and resume
+## Change your resume
 
-Upload `images/me.jpg` and `resume.pdf`, then in `_config.yml` set `photo: /images/me.jpg` and `resume: /resume.pdf`.
+Upload a new `resume.pdf` to replace the old one.
 
 ## For Claude
 

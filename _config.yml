@@ -7,8 +7,7 @@ email: thomas.jung1120@gmail.com
 linkedin: https://www.linkedin.com/in/thomas-jung-ca
 github: https://github.com/thomasjung1120-lgtm
 
-# to add these: upload the file, then type its path, e.g. /images/me.jpg
-photo:
+# to change your resume, upload a new resume.pdf
 resume: /resume.pdf
 
 collections:
