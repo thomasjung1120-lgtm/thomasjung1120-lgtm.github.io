@@ -1,0 +1,227 @@
+// small interactions. each block works alone: delete one and the rest keep working.
+(function () {
+  var root = document.documentElement;
+  var $ = function (s, el) { return (el || document).querySelector(s); };
+  var $$ = function (s, el) { return [].slice.call((el || document).querySelectorAll(s)); };
+  var calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function save(store, k, v) { try { store.setItem(k, v); } catch (e) {} }
+  function load(store, k) { try { return store.getItem(k); } catch (e) { return null; } }
+  function copy(text) {
+    if (navigator.clipboard) return navigator.clipboard.writeText(text);
+    return Promise.reject();
+  }
+
+  // 1. toggle squash: dark mode switch
+  (function () {
+    var b = $('#theme');
+    function show() { b.setAttribute('aria-checked', root.dataset.theme === 'dark'); }
+    b.onclick = function () {
+      var dark = root.dataset.theme !== 'dark';
+      if (dark) root.dataset.theme = 'dark'; else delete root.dataset.theme;
+      save(localStorage, 'theme', dark ? 'dark' : 'light');
+      show();
+      b.classList.remove('go'); void b.offsetWidth; b.classList.add('go');
+    };
+    show();
+  })();
+
+  // 2. hold to confirm: copy the email address
+  $$('.hold').forEach(function (b) {
+    var text = $('span', b), fill = $('i', b), timer, said = text.textContent;
+    function start() {
+      if (timer || b.classList.contains('done')) return;
+      b.classList.add('holding');
+      timer = setTimeout(function () {
+        copy(b.dataset.copy).then(function () { finish('copied'); }, function () { finish(b.dataset.copy); });
+      }, 800);
+    }
+    function stop() { clearTimeout(timer); timer = 0; b.classList.remove('holding'); }
+    function finish(msg) {
+      stop(); b.classList.add('done'); text.textContent = fill.textContent = msg;
+      setTimeout(function () { b.classList.remove('done'); text.textContent = fill.textContent = said; }, msg === 'copied' ? 1600 : 6000);
+    }
+    text.setAttribute('aria-live', 'polite');
+    b.addEventListener('pointerdown', start);
+    ['pointerup', 'pointerleave', 'pointercancel', 'blur'].forEach(function (e) { b.addEventListener(e, stop); });
+    b.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); start(); } });
+    b.addEventListener('keyup', stop);
+    b.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  });
+
+  // 3. magnetic button
+  if (!calm && matchMedia('(hover:hover) and (pointer:fine)').matches) $$('.pull').forEach(function (el) {
+    var label = $('span', el);
+    addEventListener('pointermove', function (e) {
+      var r = el.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2;
+      var near = Math.abs(x) < r.width / 2 + 36 && Math.abs(y) < r.height / 2 + 30 && !$('.loading', el);
+      el.classList.toggle('near', near);
+      el.style.transform = near ? 'translate(' + x * .22 + 'px,' + y * .3 + 'px)' : '';
+      label.style.transform = near ? 'translate(' + x * .06 + 'px,' + y * .1 + 'px)' : '';
+    });
+  });
+
+  // 4. tab pill glide: follows the pointer, and carries over between pages
+  (function () {
+    var tabs = $('.tabs'), pill = $('.pill', tabs), now = $('[aria-current]', tabs);
+    function to(a) {
+      if (!a) { pill.style.opacity = 0; return; }
+      pill.style.width = a.offsetWidth + 'px';
+      pill.style.transform = 'translateX(' + a.offsetLeft + 'px)';
+      pill.style.opacity = 1;
+    }
+    var links = $$('a', tabs), last = links[load(sessionStorage, 'tab')];
+    pill.style.transition = 'none'; to(last || now); void pill.offsetWidth; pill.style.transition = ''; to(now);
+    if (now) save(sessionStorage, 'tab', links.indexOf(now));
+    links.forEach(function (a) {
+      a.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') to(a); });
+      a.addEventListener('focus', function () { to(a); });
+    });
+    tabs.addEventListener('pointerleave', function () { to(now); });
+    tabs.addEventListener('focusout', function () { to(now); });
+    addEventListener('resize', function () { to(now); });
+  })();
+
+  // 5. skeleton handoff: photos, and the real date of the last site update
+  $$('main img').forEach(function (img) {
+    if (img.complete || img.closest('.scene')) return;
+    img.classList.add('waiting');
+    img.onload = img.onerror = function () { img.classList.remove('waiting'); };
+  });
+  $$('.updated').forEach(function (p) {
+    if (!p.dataset.repo || !window.fetch) return;
+    p.hidden = false;
+    fetch('https://api.github.com/repos/' + p.dataset.repo + '/commits?per_page=1')
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (c) {
+        var d = new Date(c[0].commit.committer.date);
+        $('.real', p).textContent = 'site last updated ' + d.toLocaleDateString('en-CA', { month: 'long', day: 'numeric', year: 'numeric' });
+        p.classList.add('ready');
+      }).catch(function () { p.hidden = true; });
+  });
+
+  // 6. button to progress: loads the resume, then opens it
+  $$('.get').forEach(function (a) {
+    var label = $('span', a), bar = $('i', a), state = '';
+    if (!window.fetch || !window.ReadableStream) return;
+    a.addEventListener('click', function (e) {
+      if (state === 'done' || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      if (state) return;
+      state = 'loading'; a.classList.add('loading'); a.parentNode.style.transform = '';
+      var real = 0, seen = 0;
+      function end() { state = 'done'; a.classList.remove('loading'); label.textContent = 'open resume \u2197'; a.target = '_blank'; a.rel = 'noopener'; }
+      function tick() {
+        seen += Math.min((real - seen) * .16 + .004, .05);
+        bar.style.transform = 'scaleX(' + Math.min(seen, real) + ')';
+        if (state !== 'loading') return;
+        if (real >= 1 && seen >= .99) return end();
+        requestAnimationFrame(tick);
+      }
+      fetch(a.href).then(function (r) {
+        if (!r.ok || !r.body) throw 0;
+        var total = +r.headers.get('content-length') || 0, got = 0, rd = r.body.getReader();
+        return (function next() {
+          return rd.read().then(function (x) {
+            if (x.done) { real = 1; return; }
+            got += x.value.length; real = total ? Math.min(got / total, .98) : Math.min(real + .1, .9);
+            return next();
+          });
+        })();
+      }).catch(function () { state = 'done'; location.href = a.href; });
+      requestAnimationFrame(tick);
+    });
+  });
+
+  // 7. origin-aware menu: grows out of the button that opened it
+  $$('.more').forEach(function (box) {
+    var b = $('button', box), menu = $('.menu', box), items = $$('[role=menuitem]', menu);
+    function set(open, focus) {
+      if (open) {
+        var m = menu.getBoundingClientRect(), r = b.getBoundingClientRect();
+        var up = r.bottom + menu.offsetHeight + 12 > innerHeight && r.top > menu.offsetHeight + 12;
+        menu.style.top = up ? 'auto' : ''; menu.style.bottom = up ? 'calc(100% + 6px)' : '';
+        menu.style.transformOrigin = 'calc(100% - ' + r.width / 2 + 'px) ' + (up ? 'calc(100% + 6px)' : '-6px');
+      }
+      menu.classList.toggle('open', open); b.setAttribute('aria-expanded', open);
+      if (focus) (open ? items[0] : b).focus();
+    }
+    var isOpen = function () { return menu.classList.contains('open'); };
+    b.addEventListener('click', function (e) { set(!isOpen(), e.detail === 0); });
+    document.addEventListener('pointerdown', function (e) { if (isOpen() && !box.contains(e.target)) set(false); });
+    box.addEventListener('focusout', function (e) { if (isOpen() && e.relatedTarget && !box.contains(e.relatedTarget)) set(false); });
+    box.addEventListener('keydown', function (e) {
+      if (!isOpen()) return;
+      var i = items.indexOf(document.activeElement);
+      if (e.key === 'Escape') set(false, true);
+      else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); items[(i + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length].focus(); }
+    });
+    var c = $('[data-share=copy]', menu);
+    c.addEventListener('click', function () {
+      copy(location.origin + location.pathname).then(function () { c.textContent = 'copied'; }, function () { c.textContent = 'copy failed'; });
+      setTimeout(function () { set(false); setTimeout(function () { c.textContent = 'copy link'; }, 200); }, 800);
+    });
+    $$('a', menu).forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
+  });
+
+  // 8. search expand: filters the projects list
+  $$('.search').forEach(function (box) {
+    var b = $('button', box), inp = $('input', box), rows = $$('.projects li'), none = $('.none');
+    function filter() {
+      var q = inp.value.trim().toLowerCase(), n = 0;
+      rows.forEach(function (li) { var ok = li.textContent.toLowerCase().indexOf(q) > -1; li.hidden = !ok; n += ok; });
+      none.hidden = n > 0;
+    }
+    function set(open) {
+      box.classList.toggle('open', open); b.setAttribute('aria-expanded', open); inp.tabIndex = open ? 0 : -1;
+      if (open) inp.focus(); else { inp.value = ''; filter(); }
+    }
+    b.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    b.addEventListener('click', function () { set(!box.classList.contains('open')); });
+    inp.addEventListener('input', filter);
+    inp.addEventListener('blur', function () { if (!inp.value) set(false); });
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Escape') { set(false); b.focus(); } });
+  });
+
+  // 9. velocity tilt: the label leans with drag speed, and the dots light up game by game
+  $$('.games').forEach(function (box) {
+    var inp = $('input', box), out = $('output', box), track = $('.track', box), lit = $('.lit');
+    var tilt = 0, vel = 0, push = 0, lastV = 0, lastT = 0, run = 0;
+    function dots(n) {
+      var cols = matchMedia('(max-width:900px)').matches ? 16 : 32, rows = 384 / cols;
+      var r = Math.floor(n / cols) / rows * 100, r2 = r + 100 / rows, x = n % cols / cols * 100;
+      lit.style.clipPath = 'polygon(0 0,100% 0,100% ' + r + '%,' + x + '% ' + r + '%,' + x + '% ' + r2 + '%,0 ' + r2 + '%)';
+    }
+    function draw() {
+      var n = +inp.value;
+      track.style.setProperty('--v', n / 384);
+      out.textContent = n === 384 ? '384, then the nba' : n;
+      inp.setAttribute('aria-valuetext', n + ' games');
+      dots(n);
+    }
+    function spring() {
+      push *= .8; vel = (vel + (push - tilt) * .18) * .78; tilt += vel;
+      track.style.setProperty('--tilt', tilt.toFixed(2) + 'deg');
+      if (Math.abs(tilt) + Math.abs(vel) + Math.abs(push) > .05) requestAnimationFrame(spring); else { run = 0; track.style.setProperty('--tilt', '0deg'); }
+    }
+    inp.addEventListener('input', function () {
+      var t = performance.now(), dt = Math.max(t - lastT, 8);
+      if (!calm && dt < 200) push = Math.max(-28, Math.min(28, -(inp.value - lastV) / dt * 45));
+      lastV = +inp.value; lastT = t; draw();
+      if (!run && !calm) { run = 1; requestAnimationFrame(spring); }
+    });
+    addEventListener('resize', draw);
+    draw();
+  });
+
+  // 10. liquid heart: remembered in this browser only
+  $$('.heart').forEach(function (b) {
+    var k = 'like:' + b.dataset.id, label = $('span', b);
+    function show(on) { b.setAttribute('aria-pressed', on); label.textContent = on ? 'liked' : 'like'; }
+    show(load(localStorage, k) === '1');
+    b.addEventListener('click', function () {
+      var on = b.getAttribute('aria-pressed') !== 'true';
+      show(on); save(localStorage, k, on ? '1' : '0');
+      b.classList.toggle('beat', on);
+    });
+  });
+})();
