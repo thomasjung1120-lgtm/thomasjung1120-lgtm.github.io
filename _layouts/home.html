@@ -1,0 +1,24 @@
+---
+layout: default
+---
+<div class="intro">
+{% if site.photo %}<img class="me" src="{{ site.photo | relative_url }}" alt="{{ site.name }}">{% else %}<div class="me empty">photo</div>{% endif %}
+<div>
+{{ content }}
+</div>
+</div>
+
+<dl class="sections">
+  <div>
+    <dt><a href="{{ '/projects/' | relative_url }}">projects</a></dt>
+    <dd>{% assign list = site.projects | where_exp: "p", "p.placeholder != true" | sort: "order" %}{% for p in list %}<a href="{{ p.url | relative_url }}">{{ p.title }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</dd>
+  </div>
+  <div>
+    <dt>resume</dt>
+    <dd>{% if site.resume %}<a href="{{ site.resume | relative_url }}">pdf</a>{% else %}coming soon{% endif %}</dd>
+  </div>
+  <div>
+    <dt>contact</dt>
+    <dd><a href="mailto:{{ site.email }}">email</a>, <a href="{{ site.linkedin }}">linkedin</a>, <a href="{{ site.github }}">github</a></dd>
+  </div>
+</dl>

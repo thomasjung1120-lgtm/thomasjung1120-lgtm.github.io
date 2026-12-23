@@ -1,0 +1,10 @@
+---
+layout: default
+---
+<article>
+  <h1>{{ page.title }}</h1>
+  <p class="meta">{{ page.date_label }}{% if page.status %}, {{ page.status }}{% endif %}</p>
+  {% if page.photo %}<img src="{{ page.photo | relative_url }}" alt="{{ page.title | escape }}">{% endif %}
+  {{ content }}
+  <p class="back"><a href="{{ '/projects/' | relative_url }}">all projects</a></p>
+</article>
