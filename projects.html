@@ -1,0 +1,18 @@
+---
+title: projects
+permalink: /projects/
+---
+<h1>projects</h1>
+<ul class="projects">
+{% assign list = site.projects | sort: "order" %}
+{% for p in list %}
+  <li>
+    {% if p.photo %}<img src="{{ p.photo | relative_url }}" alt="">{% else %}<div class="empty">photo</div>{% endif %}
+    <div>
+      <h2>{% if p.placeholder %}{{ p.title }}{% else %}<a href="{{ p.url | relative_url }}">{{ p.title }}</a>{% endif %}</h2>
+      <p class="meta">{{ p.date_label }}{% if p.status %}{% if p.date_label %}, {% endif %}{{ p.status }}{% endif %}</p>
+      <p>{{ p.summary }}</p>
+    </div>
+  </li>
+{% endfor %}
+</ul>

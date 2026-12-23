@@ -1,0 +1,25 @@
+# site-wide details. change a value, save, and the whole site updates.
+name: thomas jung
+title: thomas jung
+description: biomedical engineering student at the university of waterloo
+
+email: thomas.jung1120@gmail.com
+linkedin: https://www.linkedin.com/in/thomas-jung-b63072407
+github: https://github.com/thomasjung1120-lgtm
+
+# to add these: upload the file, then type its path, e.g. /images/me.jpg
+photo:
+resume:
+
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+
+defaults:
+  - scope: { path: "", type: projects }
+    values: { layout: project }
+  - scope: { path: "" }
+    values: { layout: default }
+
+exclude: [README.md, Gemfile, Gemfile.lock]
