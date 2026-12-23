@@ -2,7 +2,13 @@
 title: projects
 permalink: /projects/
 ---
-<h1>projects</h1>
+<div class="title">
+  <h1>projects</h1>
+  <div class="search needs-js" role="search">
+    <button type="button" aria-label="search projects" aria-expanded="false"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.500 10.500 14 14"/></svg></button>
+    <input type="text" placeholder="search projects" aria-label="search projects" tabindex="-1">
+  </div>
+</div>
 <ul class="projects">
 {% assign list = site.projects | sort: "order" %}
 {% for p in list %}
@@ -16,3 +22,5 @@ permalink: /projects/
   </li>
 {% endfor %}
 </ul>
+<p class="none" hidden>no projects match that.</p>
+<p class="updated" data-repo="{{ site.repo }}" hidden><span class="bone"></span><span class="real"></span></p>
