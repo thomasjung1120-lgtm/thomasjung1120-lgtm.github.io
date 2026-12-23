@@ -9,7 +9,7 @@
 <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
 </head>
-<body>
+<body{% if page.url == '/' %} class="home"{% endif %}>
 <header>
   <a class="name" href="{{ '/' | relative_url }}">{{ site.name }}</a>
   <nav>
