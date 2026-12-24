@@ -7,7 +7,7 @@
 <meta name="description" content="{{ page.summary | default: site.description | escape }}">
 <link rel="icon" href="data:,">
 <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
-<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
 <body{% if page.url == '/' %} class="home"{% endif %}>
 <header>
@@ -24,6 +24,6 @@
 <main>
 {{ content }}
 </main>
-<script src="{{ '/assets/interactions.js' | relative_url }}"></script>
+<script src="{{ '/assets/interactions.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 </body>
 </html>
