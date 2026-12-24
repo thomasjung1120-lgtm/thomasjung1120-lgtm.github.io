@@ -5,7 +5,7 @@ Every page is a plain text file. On github.com, open a file, click the pencil, e
 | to change | edit |
 |---|---|
 | about me text | `index.md` |
-| email, links, resume | `_config.yml` |
+| email, links | `_config.yml` |
 | a project | its file in `_projects/` |
 | animations and buttons | `assets/interactions.js` (each effect is its own block) |
 | colours, font, spacing | `assets/style.css` (colours are the first two lines) |
@@ -54,10 +54,10 @@ Upload to a folder in `images/`, then write this where the photo should go:
 
 Keep photos under about 1 MB so pages load quickly.
 
-## Change your resume
+## Resume
 
-Upload a new `resume.pdf` to replace the old one.
+The resume is not on the site. "request resume" on the home page opens an email to you. The wording is in `_layouts/home.html`. Do not upload the pdf here: this repository is public.
 
 ## For Claude
 
-Jekyll site on GitHub Pages, no plugins or theme. Keep it minimal: one column, one accent colour. The ten interactions live in `assets/interactions.js`; do not add more unless asked, and keep them working with a keyboard, on phones and with reduced motion. Lowercase comes from CSS. Never invent project results or log entries.
+Jekyll site on GitHub Pages, no plugins or theme. Keep it minimal: one column, one accent colour. The interactions live in `assets/interactions.js`; do not add more unless asked, and keep them working with a keyboard, on phones and with reduced motion. Lowercase comes from CSS. Never invent project results or log entries.
