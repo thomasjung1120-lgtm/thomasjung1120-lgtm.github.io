@@ -154,7 +154,7 @@
     var inp = $('input', box), out = $('output', box), track = $('.track', box), lit = $('.lit');
     var tilt = 0, vel = 0, push = 0, lastV = 0, lastT = 0, run = 0;
     function dots(n) {
-      var cols = matchMedia('(max-width:900px)').matches ? 16 : 32, rows = 384 / cols;
+      var cols = 32, rows = 12;
       var r = Math.floor(n / cols) / rows * 100, r2 = r + 100 / rows, x = n % cols / cols * 100;
       lit.style.clipPath = 'polygon(0 0,100% 0,100% ' + r + '%,' + x + '% ' + r + '%,' + x + '% ' + r2 + '%,0 ' + r2 + '%)';
     }
@@ -176,7 +176,6 @@
       lastV = +inp.value; lastT = t; draw();
       if (!run && !calm) { run = 1; requestAnimationFrame(spring); }
     });
-    addEventListener('resize', draw);
     draw();
   });
 
