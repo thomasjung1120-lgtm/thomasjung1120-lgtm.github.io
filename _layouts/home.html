@@ -16,7 +16,7 @@ layout: default
   </div>
   <div>
     <dt>contact</dt>
-    <dd><a href="mailto:{{ site.email }}">email</a>, <a href="{{ site.linkedin }}">linkedin</a>, <a href="{{ site.github }}">github</a>, <a href="{{ site.twitter }}">twitter</a></dd>
+    <dd><a href="{{ site.linkedin }}">linkedin</a>, <a href="{{ site.github }}">github</a>, <a href="{{ site.twitter }}">twitter</a></dd>
   </div>
   <div class="needs-js">
     <dt></dt>
@@ -30,11 +30,11 @@ layout: default
     <input id="games" type="range" min="0" max="384" value="0">
     <output for="games">0</output>
   </div>
+  <!-- 32 x 12 dots: 384, one for each of his minor-league games -->
+  <div class="dots" aria-hidden="true"><div class="lit"></div></div>
 </div>
 
 <div class="scene" aria-hidden="true">
-  <!-- 32 x 12 grid of dots: 384, one for each of his minor-league games -->
-  <div class="lit"></div>
   <img src="{{ '/images/andre-ingram.webp' | relative_url }}?v={{ site.time | date: '%s' }}" alt="">
   <p>andre ingram. physics degree, 384 minor-league games, then 19 points in his first nba game.</p>
 </div>
