@@ -1,5 +1,5 @@
-:root{--bg:#fff;--text:#161616;--soft:#666;--link:#3d6390;--line:#b9b9b9;--seat:#e2e2e2;--pill:#efefef;--btn:#161616;--btn-text:#fff;--photo:.34;--trace:#1f6fe5;color-scheme:light}
-:root[data-theme=dark]{--bg:#141414;--text:#e8e8e8;--soft:#9b9b9b;--link:#8fb1d9;--line:#5e5e5e;--seat:#2c2c2c;--pill:#262626;--btn:#e8e8e8;--btn-text:#141414;--photo:.5;--trace:#5b9dff;color-scheme:dark}
+:root{--bg:#fff;--text:#161616;--soft:#666;--link:#2f7a4b;--line:#b9b9b9;--seat:#e2e2e2;--pill:#efefef;--btn:#161616;--btn-text:#fff;--photo:.34;--trace:#1f6fe5;color-scheme:light}
+:root[data-theme=dark]{--bg:#141414;--text:#e8e8e8;--soft:#9b9b9b;--link:#86cfa0;--line:#5e5e5e;--seat:#2c2c2c;--pill:#262626;--btn:#e8e8e8;--btn-text:#141414;--photo:.5;--trace:#5b9dff;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0 0 0 var(--side,0px);max-width:640px;padding:28px 24px 72px;background:var(--bg);color:var(--text);
   font:16px/1.45 "Helvetica Neue",Helvetica,Arial,sans-serif;text-transform:lowercase}
@@ -32,8 +32,8 @@ dd{margin:0}
 .projects p{margin:0}
 .back{margin-top:64px}
 html{overflow-x:clip}
-.home{--soft:#4d4d4d;--link:#2b507c;--line:#8f8f8f;--seat:#cfcfcf;position:relative;min-height:100vh;min-height:100svh;padding-bottom:80px;text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 5px var(--bg),0 0 5px var(--bg)}
-[data-theme=dark] .home{--soft:#b4b4b4;--link:#9dbde3;--line:#777;--seat:#3a3a3a;}
+.home{--soft:#4d4d4d;--link:#235c38;--line:#8f8f8f;--seat:#cfcfcf;position:relative;min-height:100vh;min-height:100svh;padding-bottom:80px;text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 5px var(--bg),0 0 5px var(--bg)}
+[data-theme=dark] .home{--soft:#b4b4b4;--link:#97dbae;--line:#777;--seat:#3a3a3a;}
 .scene{position:absolute;z-index:-1;overflow:hidden;top:0;bottom:0;left:calc(-1*var(--side,0px));width:100vw}
 .scene img{position:absolute;top:12px;left:64%;height:calc(100% - 56px);width:auto;max-width:none;transform:translateX(-49%);opacity:var(--photo)}
 @media(min-width:700px){.scene img{left:73%;height:max(calc(100% - 56px),103vw)}}
