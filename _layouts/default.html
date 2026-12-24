@@ -17,7 +17,6 @@
       <span class="pill"></span>
       <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>about</a>
       <a href="{{ '/projects/' | relative_url }}"{% if page.url contains '/projects/' %} aria-current="page"{% endif %}>projects</a>
-      {% if site.resume %}<a href="{{ site.resume | relative_url }}">resume</a>{% endif %}
     </div>
     <button id="theme" class="switch" type="button" role="switch" aria-label="dark mode" aria-checked="false"><i></i></button>
   </nav>
