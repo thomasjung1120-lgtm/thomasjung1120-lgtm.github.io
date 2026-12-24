@@ -1,5 +1,5 @@
-:root{--bg:#fff;--text:#161616;--soft:#666;--link:#3d6390;--line:#b9b9b9;--seat:#e2e2e2;--lit:#b0b0b0;--pill:#efefef;--btn:#161616;--btn-text:#fff;--photo:invert(1) brightness(.62) invert(1);color-scheme:light}
-:root[data-theme=dark]{--bg:#141414;--text:#e8e8e8;--soft:#9b9b9b;--link:#8fb1d9;--line:#5e5e5e;--seat:#2c2c2c;--lit:#565656;--pill:#262626;--btn:#e8e8e8;--btn-text:#141414;--photo:brightness(.62);color-scheme:dark}
+:root{--bg:#fff;--text:#161616;--soft:#666;--link:#3d6390;--line:#b9b9b9;--seat:#e2e2e2;--lit:#b0b0b0;--pill:#efefef;--btn:#161616;--btn-text:#fff;--photo:.24;--trace:#1f6fe5;color-scheme:light}
+:root[data-theme=dark]{--bg:#141414;--text:#e8e8e8;--soft:#9b9b9b;--link:#8fb1d9;--line:#5e5e5e;--seat:#2c2c2c;--lit:#565656;--pill:#262626;--btn:#e8e8e8;--btn-text:#141414;--photo:.36;--trace:#5b9dff;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0 auto;max-width:640px;padding:56px 24px 96px;background:var(--bg);color:var(--text);
   font:16px/1.6 "Helvetica Neue",Helvetica,Arial,sans-serif;text-transform:lowercase}
@@ -32,16 +32,14 @@ dd{margin:0}
 .projects p{margin:0}
 .back{margin-top:64px}
 html{overflow-x:clip}
-.home{position:relative;min-height:100vh;min-height:100svh;padding-bottom:80px;text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 5px var(--bg),0 0 5px var(--bg)}
+.home{--soft:#4d4d4d;--link:#2b507c;--line:#8f8f8f;--seat:#cfcfcf;--lit:#6f6f6f;position:relative;min-height:100vh;min-height:100svh;padding-bottom:80px;text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 5px var(--bg),0 0 5px var(--bg)}
+[data-theme=dark] .home{--soft:#b4b4b4;--link:#9dbde3;--line:#777;--seat:#3a3a3a;--lit:#9a9a9a}
 .scene{position:absolute;z-index:-1;overflow:hidden;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%)}
-.scene::before{content:"";position:absolute;inset:0 0 44px;background:radial-gradient(circle,var(--seat) 2.6px,transparent 3.2px) 0 0/calc(100%/32) calc(100%/12)}
-.scene img{position:absolute;left:calc(50% + 318px);bottom:44px;height:min(calc(100% - 100px),900px);width:auto;max-width:none;filter:var(--photo)}
+.scene::before{content:"";z-index:1;position:absolute;inset:0 0 44px;background:radial-gradient(circle,var(--seat) 2.6px,transparent 3.2px) 0 0/calc(100%/32) calc(100%/12)}
+.scene img{position:absolute;top:0;left:0;width:100%;height:calc(100% - 44px);object-fit:cover;object-position:50% 18%;opacity:var(--photo)}
 .scene p{position:absolute;bottom:0;left:0;right:0;height:44px;margin:0;display:grid;place-items:center;padding:0 24px;border-top:1px solid var(--line);color:var(--soft);font-size:13px;line-height:1.35;text-align:center}
-@media(max-width:1300px){.scene img{left:auto;right:-24px;height:min(62%,520px)}}
 @media(max-width:900px){
-  .home{padding-bottom:425px}
   .scene::before{background-size:calc(100%/16) calc(100%/24)}
-  .scene img{right:50%;transform:translateX(50%);height:350px}
 }
 @media(max-width:480px){
   body{padding-top:32px}
@@ -97,8 +95,7 @@ html{overflow-x:clip}
 .games input::-moz-range-thumb{width:14px;height:14px;border-radius:50%;border:2px solid var(--text);background:var(--bg)}
 .games output{position:absolute;bottom:30px;left:calc(9px + (100% - 18px)*var(--v,0));padding:2px 9px;border-radius:7px;background:var(--btn);color:var(--btn-text);font-size:12px;text-shadow:none;white-space:nowrap;transform:translateX(-50%) rotate(var(--tilt,0deg));transform-origin:50% calc(100% + 5px);pointer-events:none}
 .games output::after{content:"";position:absolute;top:100%;left:50%;margin-left:-4px;border:4px solid transparent;border-top-color:var(--btn)}
-.scene .lit{position:absolute;inset:0 0 44px;background:radial-gradient(circle,var(--lit) 2.6px,transparent 3.2px) 0 0/calc(100%/32) calc(100%/12);clip-path:polygon(0 0,0 0,0 0)}
-.scene img{z-index:1}
+.scene .lit{position:absolute;z-index:1;inset:0 0 44px;background:radial-gradient(circle,var(--lit) 2.6px,transparent 3.2px) 0 0/calc(100%/32) calc(100%/12);clip-path:polygon(0 0,0 0,0 0)}
 
 /* origin-aware menu */
 .title{display:flex;align-items:center;justify-content:space-between;gap:16px}
@@ -143,7 +140,7 @@ html{overflow-x:clip}
 @keyframes beat{40%{transform:scale(1.18)}}
 
 /* mouse tracer */
-.tracer{position:fixed;inset:0;width:100%;height:100%;z-index:10;pointer-events:none}
+.tracer{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 
 @media(max-width:900px){.scene .lit{background-size:calc(100%/16) calc(100%/24)}.games{margin-top:40px}}
 @media(max-width:480px){.tabs{margin-left:-11px}}

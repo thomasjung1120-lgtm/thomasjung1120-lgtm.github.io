@@ -192,9 +192,9 @@
     });
   });
 
-  // 11. mouse tracer: a line that follows the cursor and fades
+  // 11. mouse tracer: a blue line drawn in the background, behind the text
   if (!calm && matchMedia('(hover:hover) and (pointer:fine)').matches) (function () {
-    var life = 380, pts = [], run = 0, color, c = document.createElement('canvas'), g = c.getContext('2d');
+    var life = 1100, pts = [], run = 0, color, c = document.createElement('canvas'), g = c.getContext('2d');
     c.className = 'tracer'; c.setAttribute('aria-hidden', 'true'); document.body.appendChild(c);
     function size() {
       var d = devicePixelRatio || 1;
@@ -206,7 +206,7 @@
       g.strokeStyle = color;
       for (var i = 1; i < pts.length; i++) {
         var a = pts[i - 1], b = pts[i], p = pts[i - 2] || a, k = Math.max(0, 1 - (now - b.t) / life);
-        g.globalAlpha = k * .7; g.lineWidth = .5 + k * 3.5;
+        g.globalAlpha = k * .85; g.lineWidth = 1 + k * 5;
         g.beginPath(); g.moveTo((p.x + a.x) / 2, (p.y + a.y) / 2);
         g.quadraticCurveTo(a.x, a.y, (a.x + b.x) / 2, (a.y + b.y) / 2); g.stroke();
       }
@@ -217,7 +217,7 @@
       (e.getCoalescedEvents && e.getCoalescedEvents().length ? e.getCoalescedEvents() : [e]).forEach(function (q) {
         pts.push({ x: q.clientX, y: q.clientY, t: performance.now() });
       });
-      if (!run) { run = 1; color = getComputedStyle(root).getPropertyValue('--link').trim(); requestAnimationFrame(draw); }
+      if (!run) { run = 1; color = getComputedStyle(root).getPropertyValue('--trace').trim(); requestAnimationFrame(draw); }
     });
     addEventListener('resize', size);
     size();
