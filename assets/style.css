@@ -71,18 +71,14 @@ html{overflow-x:clip}
 .switch.go i{animation:squash .42s var(--out)}
 @keyframes squash{35%{transform:scale(1.35,.72)}70%{transform:scale(.9,1.1)}}
 
-/* magnetic resume button that turns into a progress bar */
+/* magnetic resume button */
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
 .sections .actions{padding:2px 0}
 .pull{display:inline-block;transition:transform .5s var(--spring)}
 .pull.near{transition:transform .12s linear}
-.get{position:relative;display:grid;place-items:center;width:112px;height:34px;border-radius:99px;background:var(--btn);color:var(--btn-text);font-size:14px;overflow:hidden;text-shadow:none;transition:width .4s var(--out),height .4s var(--out),margin .4s var(--out),background .3s}
+.get{position:relative;display:grid;place-items:center;width:136px;height:34px;border-radius:99px;background:var(--btn);color:var(--btn-text);font-size:14px;overflow:hidden;text-shadow:none;transition:background .3s}
 .get:hover{text-decoration:none}
-.get span{white-space:nowrap;transition:opacity .15s}
-.get i{position:absolute;inset:0;background:var(--btn);transform:scaleX(0);transform-origin:left;opacity:0}
-.get.loading{width:160px;height:6px;margin:14px 0;background:var(--pill)}
-.get.loading span{opacity:0}
-.get.loading i{opacity:1}
+.get span{white-space:nowrap}
 
 /* hold to confirm */
 .hold{position:relative;height:34px;padding:0 14px;border-radius:99px;background:var(--pill);font-size:14px;text-shadow:none;user-select:none;-webkit-user-select:none;touch-action:manipulation;transition:transform .2s var(--out)}
@@ -145,6 +141,9 @@ html{overflow-x:clip}
 .heart[aria-pressed=true] .edge{stroke:var(--link);transition-delay:.5s}
 .heart.beat svg{animation:beat .5s .55s var(--out)}
 @keyframes beat{40%{transform:scale(1.18)}}
+
+/* mouse tracer */
+.tracer{position:fixed;inset:0;width:100%;height:100%;z-index:10;pointer-events:none}
 
 @media(max-width:900px){.scene .lit{background-size:calc(100%/16) calc(100%/24)}.games{margin-top:40px}}
 @media(max-width:480px){.tabs{margin-left:-11px}}

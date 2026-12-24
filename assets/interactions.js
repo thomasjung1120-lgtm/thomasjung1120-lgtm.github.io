@@ -53,7 +53,7 @@
     var label = $('span', el);
     addEventListener('pointermove', function (e) {
       var r = el.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2;
-      var near = Math.abs(x) < r.width / 2 + 36 && Math.abs(y) < r.height / 2 + 30 && !$('.loading', el);
+      var near = Math.abs(x) < r.width / 2 + 36 && Math.abs(y) < r.height / 2 + 30;
       el.classList.toggle('near', near);
       el.style.transform = near ? 'translate(' + x * .22 + 'px,' + y * .3 + 'px)' : '';
       label.style.transform = near ? 'translate(' + x * .06 + 'px,' + y * .1 + 'px)' : '';
@@ -97,39 +97,6 @@
         $('.real', p).textContent = 'site last updated ' + d.toLocaleDateString('en-CA', { month: 'long', day: 'numeric', year: 'numeric' });
         p.classList.add('ready');
       }).catch(function () { p.hidden = true; });
-  });
-
-  // 6. button to progress: loads the resume, then opens it
-  $$('.get').forEach(function (a) {
-    var label = $('span', a), bar = $('i', a), state = '';
-    if (!window.fetch || !window.ReadableStream) return;
-    a.addEventListener('click', function (e) {
-      if (state === 'done' || e.metaKey || e.ctrlKey || e.shiftKey) return;
-      e.preventDefault();
-      if (state) return;
-      state = 'loading'; a.classList.add('loading'); a.parentNode.style.transform = '';
-      var real = 0, seen = 0;
-      function end() { state = 'done'; a.classList.remove('loading'); label.textContent = 'open resume \u2197'; a.target = '_blank'; a.rel = 'noopener'; }
-      function tick() {
-        seen += Math.min((real - seen) * .16 + .004, .05);
-        bar.style.transform = 'scaleX(' + Math.min(seen, real) + ')';
-        if (state !== 'loading') return;
-        if (real >= 1 && seen >= .99) return end();
-        requestAnimationFrame(tick);
-      }
-      fetch(a.href).then(function (r) {
-        if (!r.ok || !r.body) throw 0;
-        var total = +r.headers.get('content-length') || 0, got = 0, rd = r.body.getReader();
-        return (function next() {
-          return rd.read().then(function (x) {
-            if (x.done) { real = 1; return; }
-            got += x.value.length; real = total ? Math.min(got / total, .98) : Math.min(real + .1, .9);
-            return next();
-          });
-        })();
-      }).catch(function () { state = 'done'; location.href = a.href; });
-      requestAnimationFrame(tick);
-    });
   });
 
   // 7. origin-aware menu: grows out of the button that opened it
@@ -224,4 +191,35 @@
       b.classList.toggle('beat', on);
     });
   });
+
+  // 11. mouse tracer: a line that follows the cursor and fades
+  if (!calm && matchMedia('(hover:hover) and (pointer:fine)').matches) (function () {
+    var life = 380, pts = [], run = 0, color, c = document.createElement('canvas'), g = c.getContext('2d');
+    c.className = 'tracer'; c.setAttribute('aria-hidden', 'true'); document.body.appendChild(c);
+    function size() {
+      var d = devicePixelRatio || 1;
+      c.width = innerWidth * d; c.height = innerHeight * d; g.setTransform(d, 0, 0, d, 0, 0);
+    }
+    function draw(now) {
+      while (pts.length && now - pts[0].t > life) pts.shift();
+      g.clearRect(0, 0, innerWidth, innerHeight);
+      g.strokeStyle = color;
+      for (var i = 1; i < pts.length; i++) {
+        var a = pts[i - 1], b = pts[i], p = pts[i - 2] || a, k = Math.max(0, 1 - (now - b.t) / life);
+        g.globalAlpha = k * .7; g.lineWidth = .5 + k * 3.5;
+        g.beginPath(); g.moveTo((p.x + a.x) / 2, (p.y + a.y) / 2);
+        g.quadraticCurveTo(a.x, a.y, (a.x + b.x) / 2, (a.y + b.y) / 2); g.stroke();
+      }
+      if (pts.length) requestAnimationFrame(draw); else run = 0;
+    }
+    addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      (e.getCoalescedEvents && e.getCoalescedEvents().length ? e.getCoalescedEvents() : [e]).forEach(function (q) {
+        pts.push({ x: q.clientX, y: q.clientY, t: performance.now() });
+      });
+      if (!run) { run = 1; color = getComputedStyle(root).getPropertyValue('--link').trim(); requestAnimationFrame(draw); }
+    });
+    addEventListener('resize', size);
+    size();
+  })();
 })();
