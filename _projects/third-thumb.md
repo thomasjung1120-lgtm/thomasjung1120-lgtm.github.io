@@ -2,7 +2,9 @@
 title: third thumb
 summary: a wearable extra thumb.
 date_label: 2026
-status: in progress
+role: solo. design, code and build.
+tools: arduino, c++, wokwi simulator
+status: first control step works in simulation, code in progress
 order: 1
 photo:
 ---

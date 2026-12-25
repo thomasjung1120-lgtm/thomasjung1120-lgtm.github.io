@@ -2,9 +2,13 @@
 title: monkey bars device
 summary: monkey bars that adjust to the child, for kids with cerebral palsy.
 date_label: october to december 2026
-status: first prototype
+role: one of a team of five. research, design requirements and concept analysis.
+tools: user research, task analysis, sketching, wood and cardboard modelling
+status: first model built, not tested yet
 order: 2
 photo: /images/monkey-bars/prototype.webp
+photo_alt: small wood and cardboard model of monkey bars with coloured straws as bars
+photo_caption: our first model, in wood, cardboard and straws.
 ---
 
 monkey bars take grip, upper-body strength and timing. for many children with cerebral palsy, that puts them out of reach. my team of five spent a term in bme 161 at waterloo working on it, and ended up changing the monkey bars instead of the child.
@@ -47,6 +51,14 @@ what the model and the feedback showed us:
 - it helps while a child's feet can reach the ground, but not once they are hanging. a harness or grip aid could cover that gap
 
 i want to work on that last one in bme 162.
+
+## what i'd do differently
+
+**compare concepts earlier.** we spent most of the term on the glove, and only saw its limits once five concepts were side by side. next time i would do that comparison before choosing a direction.
+
+**build sooner.** our first model came together a week before the final report. the weight and locking problems were easy to see once we had something to hold, so a rough one in the first month would have found them earlier.
+
+**set up a test.** we have target numbers but nothing measured. i would pick one, like the time it takes to change the height, and test it on the model.
 
 ## build log
 
