@@ -5,7 +5,7 @@ Every page is a plain text file. On github.com, open a file, click the pencil, e
 | to change | edit |
 |---|---|
 | about me text | `index.md` |
-| email, links | `_config.yml` |
+| linkedin, github and twitter links | `_config.yml` |
 | a project | its file in `_projects/` |
 | animations and buttons | `assets/interactions.js` (each effect is its own block) |
 | colours, font, spacing | `assets/style.css` (colours are the first two lines) |
@@ -22,9 +22,13 @@ Capitals are fine to type. The site shows everything in lowercase.
 title: my project
 summary: one sentence for the projects list.
 date_label: 2027
+role: solo
+tools: arduino, c++
 status: in progress
 order: 3
 photo: /images/my-project/cover.jpg
+photo_alt: what the photo shows, for people who can't see it
+photo_caption: a short caption
 ---
 
 short summary paragraph.
@@ -34,6 +38,8 @@ short summary paragraph.
 ## problems and solutions
 
 ## results
+
+## what i'd do differently
 
 ## build log
 
@@ -52,12 +58,10 @@ Upload to a folder in `images/`, then write this where the photo should go:
 
 `![what the photo shows](/images/my-project/photo.jpg)`
 
+Under it, leave a blank line and write the caption as `*your caption.*`
+
 Keep photos under about 1 MB so pages load quickly.
-
-## Resume
-
-The resume is not on the site. "request resume" on the home page opens an email to you. The wording is in `_layouts/home.html`. Do not upload the pdf here: this repository is public.
 
 ## For Claude
 
-Jekyll site on GitHub Pages, no plugins or theme. Keep it minimal: one column, one accent colour. The interactions live in `assets/interactions.js`; do not add more unless asked, and keep them working with a keyboard, on phones and with reduced motion. Lowercase comes from CSS. Never invent project results or log entries.
+Jekyll site on GitHub Pages, no plugins or theme. Keep it minimal: one column, one accent colour. The interactions live in `assets/interactions.js`; do not add more unless asked, and keep them working with a keyboard, on phones and with reduced motion. Lowercase comes from CSS. The resume and email address were taken off the site on purpose. Never invent project results or log entries.
