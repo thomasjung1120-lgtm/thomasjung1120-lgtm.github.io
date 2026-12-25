@@ -25,41 +25,6 @@
     show();
   })();
 
-  // 2. hold to confirm: copy the email address
-  $$('.hold').forEach(function (b) {
-    var text = $('span', b), fill = $('i', b), timer, said = text.textContent;
-    function start() {
-      if (timer || b.classList.contains('done')) return;
-      b.classList.add('holding');
-      timer = setTimeout(function () {
-        copy(b.dataset.copy).then(function () { finish('copied'); }, function () { finish(b.dataset.copy); });
-      }, 800);
-    }
-    function stop() { clearTimeout(timer); timer = 0; b.classList.remove('holding'); }
-    function finish(msg) {
-      stop(); b.classList.add('done'); text.textContent = fill.textContent = msg;
-      setTimeout(function () { b.classList.remove('done'); text.textContent = fill.textContent = said; }, msg === 'copied' ? 1600 : 6000);
-    }
-    text.setAttribute('aria-live', 'polite');
-    b.addEventListener('pointerdown', start);
-    ['pointerup', 'pointerleave', 'pointercancel', 'blur'].forEach(function (e) { b.addEventListener(e, stop); });
-    b.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); start(); } });
-    b.addEventListener('keyup', stop);
-    b.addEventListener('contextmenu', function (e) { e.preventDefault(); });
-  });
-
-  // 3. magnetic button
-  if (!calm && matchMedia('(hover:hover) and (pointer:fine)').matches) $$('.pull').forEach(function (el) {
-    var label = $('span', el);
-    addEventListener('pointermove', function (e) {
-      var r = el.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2;
-      var near = Math.abs(x) < r.width / 2 + 36 && Math.abs(y) < r.height / 2 + 30;
-      el.classList.toggle('near', near);
-      el.style.transform = near ? 'translate(' + x * .22 + 'px,' + y * .3 + 'px)' : '';
-      label.style.transform = near ? 'translate(' + x * .06 + 'px,' + y * .1 + 'px)' : '';
-    });
-  });
-
   // 4. tab pill glide: follows the pointer, and carries over between pages
   (function () {
     var tabs = $('.tabs'), pill = $('.pill', tabs), now = $('[aria-current]', tabs);
@@ -220,5 +185,44 @@
     });
     addEventListener('resize', size);
     size();
+  })();
+
+  // 12. click pop: a ring and a burst of dots wherever you click or tap
+  (function () {
+    var down = null, key = 'pop';
+    function pop(x, y) {
+      if (!root.animate) return;
+      var box = document.createElement('div');
+      box.className = 'pop'; box.setAttribute('aria-hidden', 'true');
+      box.style.left = x + 'px'; box.style.top = y + 'px';
+      var ring = document.createElement('i'); ring.className = 'ring'; box.appendChild(ring);
+      document.body.appendChild(box);
+      var end = ring.animate(calm
+        ? [{ opacity: .9 }, { opacity: 0 }]
+        : [{ transform: 'scale(.15)', opacity: 1 }, { transform: 'scale(.85)', opacity: 1, offset: .5 }, { transform: 'scale(1)', opacity: 0 }],
+        { duration: 700, easing: 'ease-out', fill: 'forwards' });
+      if (!calm) for (var i = 0; i < 12; i++) {
+        var a = i / 12 * Math.PI * 2, far = i % 2 ? 58 : 38, dot = document.createElement('b');
+        box.appendChild(dot);
+        dot.animate([
+          { transform: 'translate(0,0) scale(1)', opacity: 1 },
+          { opacity: 1, offset: .7 },
+          { transform: 'translate(' + Math.cos(a) * far + 'px,' + Math.sin(a) * far + 'px) scale(.5)', opacity: 0 }
+        ], { duration: 700, easing: 'ease-out', fill: 'forwards' });
+      }
+      end.onfinish = function () { box.remove(); };
+    }
+    addEventListener('pointerdown', function (e) { down = e.button ? null : { x: e.clientX, y: e.clientY }; }, true);
+    addEventListener('pointercancel', function () { down = null; }, true);
+    addEventListener('pointerup', function (e) {
+      if (!down || Math.abs(e.clientX - down.x) + Math.abs(e.clientY - down.y) > 12) { down = null; return; }
+      down = null; pop(e.clientX, e.clientY);
+      // a link to another page here would cut the pop short, so it finishes on the next page
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (a && a.origin === location.origin && !a.target && !(e.metaKey || e.ctrlKey || e.shiftKey)) save(sessionStorage, key, [e.clientX, e.clientY, Date.now()].join());
+    }, true);
+    var last = (load(sessionStorage, key) || '').split(',');
+    save(sessionStorage, key, '');
+    if (last.length === 3 && Date.now() - last[2] < 3000) pop(+last[0], +last[1]);
   })();
 })();
