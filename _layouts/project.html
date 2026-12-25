@@ -13,8 +13,13 @@ layout: default
       </div>
     </div>
   </div>
-  <p class="meta">{{ page.date_label }}{% if page.status %}, {{ page.status }}{% endif %}</p>
-  {% if page.photo %}<img src="{{ page.photo | relative_url }}" alt="{{ page.title | escape }}">{% endif %}
+  <p class="meta">{{ page.date_label }}</p>
+  <dl class="facts">
+    {% if page.role %}<div><dt>role</dt><dd>{{ page.role }}</dd></div>{% endif %}
+    {% if page.tools %}<div><dt>tools</dt><dd>{{ page.tools }}</dd></div>{% endif %}
+    {% if page.status %}<div><dt>status</dt><dd>{{ page.status }}</dd></div>{% endif %}
+  </dl>
+  {% if page.photo %}<figure><img src="{{ page.photo | relative_url }}" alt="{{ page.photo_alt | default: page.title | escape }}">{% if page.photo_caption %}<figcaption>{{ page.photo_caption }}</figcaption>{% endif %}</figure>{% endif %}
   {{ content }}
   <div class="end">
     <p class="back"><a href="{{ '/projects/' | relative_url }}">all projects</a></p>

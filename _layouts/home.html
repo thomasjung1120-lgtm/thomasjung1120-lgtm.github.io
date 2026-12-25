@@ -11,16 +11,8 @@ layout: default
     <dd>{% assign list = site.projects | where_exp: "p", "p.placeholder != true" | sort: "order" %}{% for p in list %}<a href="{{ p.url | relative_url }}">{{ p.title }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</dd>
   </div>
   <div>
-    <dt>resume</dt>
-    <dd class="actions"><span class="pull"><a class="get" href="mailto:{{ site.email }}?subject=resume%20request&amp;body=hi%20thomas%2C%0A%0Acould%20you%20send%20me%20your%20resume%3F%0A%0Aname%3A%0Acompany%3A%0A"><span>request resume</span></a></span></dd>
-  </div>
-  <div>
     <dt>contact</dt>
     <dd><a href="{{ site.linkedin }}">linkedin</a>, <a href="{{ site.github }}">github</a>, <a href="{{ site.twitter }}">twitter</a></dd>
-  </div>
-  <div class="needs-js">
-    <dt></dt>
-    <dd class="actions"><button class="hold" type="button" data-copy="{{ site.email }}"><span>hold to copy email</span><i aria-hidden="true">hold to copy email</i></button></dd>
   </div>
 </dl>
 
